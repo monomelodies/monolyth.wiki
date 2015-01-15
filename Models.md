@@ -1,0 +1,1 @@
+In MVC, models are things (usually objects) that contain your application's business logic. An extremely common use in web applications is for models to talk to a database, but of course data can be stored anywhere you like.
