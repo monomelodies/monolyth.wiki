@@ -1,4 +1,8 @@
-Surprisingly, most MVC frameworks get views utterly wrong. The view is _not_ the template; MVC theory states that the view is itself responsible for collecting that data it needs to display. So, views should be classes, and in Monolyth the view system is implemented in the Improse module. Clone or download it into `./vendor`.
+Surprisingly, most MVC frameworks get views utterly wrong. The view is _not_ the template; MVC theory states that the view is itself responsible for collecting that data it needs to display.
+
+In and of itself, Monolyth does not force you to use anything in particular as a view.
+
+So, views should be classes, and in Monolyth the view system is implemented in the Improse module. Clone or download it into `./vendor`.
 
 Improse views are of course callable so can be injected into states:
 
