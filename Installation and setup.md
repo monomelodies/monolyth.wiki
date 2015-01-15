@@ -20,3 +20,25 @@ The `include_path` Monolyth recommends is, in order of precendence with the firs
 4. (Optionally) something like `/usr/share/php` for system-wide includes.
 
 Now, you can say something like `include 'monolyth/OverrideMe.php';` and it will be included from your project if available, otherwise from one of the other `include_path`s.
+
+Naming conventions
+------------------
+
+The autoloader defined in the bootstrapper is PSR-4 compliant, but with an extension. Any fully lowercased namespaces are considered to optionally be a special "submodule name".
+
+Consider the following. We have the Monolyth module cloned, and want to create a submodule for it. Let's say we want something to deal with user accounts in a generic way that we can reuse across our applications. Of course, we could just call it "user", but since it is going to depend on Monolyth and use parts of it, we want to couple this module tighter. So, we'd like to have its code live under the namespace monolyth\user to signify this.
+
+We now have two problems:
+1. We still have to name our module "user" for sites like GitHub, which is again pretty generic;
+2. We can't clone into the monolyth directory in `./vendor` since it's not actually a part of Monolyth.
+
+We could simply not care about problem one, and mitigate problem two by placing `monolyth\user` somewhere else than in `./vendor`. Both are not real solutions.
+
+By treating the lowercased namespaces up to the first CamelCased namespace in a class name as a special "submodule" name, the autoloader tries to load it from a directory named after the lowercased namespaces join with a hyphen. If not found, it also tries the "normal" name (so you can still use subnamespaces inside modules that don't adhere to this principle). So a monolyth\user\Some/Class would be attempted to get loaded from the following locations:
+
+* `monolyth-user/Some/Class.php`
+* `monolyth/user/Some/Class.php`
+
+Now, your module-specific extensions (because that's what they really are) live alongside the base module, but as any sane listing command sorts stuff alphabetically they're still grouped for convenience.
+
+A best practice is to only name a module as an extension if it's dependant on the parent module, hence not loosely coupled.
