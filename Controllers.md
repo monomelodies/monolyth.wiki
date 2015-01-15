@@ -1,0 +1,1 @@
+In MVC theory, a Controller is an entity that acts as an intermediary between Models and/or Views, and responds to user action. Most frameworks get this utterly wrong by assuming the "intermediary" part here also means the controller is responsible for populating the model or view. This is simply wrong.
